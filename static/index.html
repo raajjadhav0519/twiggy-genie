@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Genie by Twiggy</title>
+<link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+    rel=stylesheet>
+<style>
+    :root {
+        --leaf: #0f4d35;
+        --haldi: #ffc531;
+        --mirchi: #d93a21;
+        --ink: #10231b;
+        --mist: #eef4ef
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    [hidden] {
+        display: none !important
+    }
+
+    body {
+        margin: 0;
+        background: var(--mist);
+        color: var(--ink);
+        font: 16px/1.5 'Bricolage Grotesque', system-ui
+    }
+
+    input,
+    select,
+    button {
+        font: inherit;
+        border-radius: 10px;
+        border: 1px solid #b9ccbf;
+        padding: 11px 14px;
+        background: #fff;
+        color: inherit
+    }
+
+    button {
+        cursor: pointer;
+        font-weight: 600
+    }
+
+    .go {
+        background: var(--mirchi);
+        border-color: var(--mirchi);
+        color: #fff
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+        outline: 3px solid var(--haldi)
+    }
+
+    h1 {
+        font-size: clamp(40px, 6vw, 72px);
+        line-height: 1;
+        margin: 0 0 16px;
+        font-weight: 800
+    }
+
+    #auth {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+    }
+
+    #auth>div {
+        padding: 8vw 6vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px
+    }
+
+    #auth>div:first-child {
+        background: var(--leaf);
+        color: #fff
+    }
+
+    h1 {
+        color: var(--haldi)
+    }
+
+    #app {
+        height: 100dvh;
+        display: grid;
+        grid-template: auto 1fr/1fr 340px
+    }
+
+    header {
+        grid-column: 1/-1;
+        background: var(--leaf);
+        color: #fff;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center
+    }
+
+    header b {
+        font-size: 24px;
+        color: var(--haldi)
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        min-height: 0
+    }
+
+    #log {
+        flex: 1;
+        overflow: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px
+    }
+
+    #log>* {
+        flex: none
+    }
+
+    .bot,
+    .me {
+        padding: 12px 16px;
+        border-radius: 18px 18px 18px 4px;
+        background: #fff;
+        max-width: 640px;
+        white-space: pre-wrap
+    }
+
+    .me {
+        align-self: flex-end;
+        background: var(--leaf);
+        color: #fff;
+        border-radius: 18px 18px 4px 18px
+    }
+
+    details {
+        font-size: 13px;
+        opacity: .7;
+        overflow-wrap: anywhere
+    }
+
+    .row {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 6px
+    }
+
+    .dish {
+        flex: 0 0 210px;
+        background: #fff;
+        border-radius: 14px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-top: 5px solid var(--leaf)
+    }
+
+    .dish.nonveg {
+        border-color: var(--mirchi)
+    }
+
+    .dish.egg {
+        border-color: var(--haldi)
+    }
+
+    .dish small {
+        opacity: .7
+    }
+
+    .dish button {
+        margin-top: auto
+    }
+
+    form {
+        display: flex;
+        gap: 8px;
+        padding: 12px 20px
+    }
+
+    #m {
+        flex: 1;
+        min-width: 0
+    }
+
+    .chips {
+        display: flex;
+        gap: 8px;
+        padding: 0 20px;
+        overflow-x: auto
+    }
+
+    .chips button {
+        white-space: nowrap;
+        font-weight: 400
+    }
+
+    aside {
+        background: var(--haldi);
+        padding: 20px;
+        overflow: auto
+    }
+
+    h2 {
+        margin: 0 0 10px
+    }
+
+    .line {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 6px 0
+    }
+
+    meter {
+        width: 100%
+    }
+
+    ol {
+        padding-left: 0;
+        list-style: none
+    }
+
+    li {
+        padding: 6px 0 6px 16px;
+        border-left: 4px solid #0f4d3540
+    }
+
+    li.on {
+        border-color: var(--leaf);
+        font-weight: 800
+    }
+
+    @media(max-width:760px) {
+        #app {
+            height: auto;
+            grid-template: auto auto auto/1fr
+        }
+
+        main {
+            height: 75dvh
+        }
+    }
+
+    header button {
+        color: var(--ink)
+    }
+</style>
+<section id=auth>
+    <div>
+        <h1>Say what you’re craving.</h1>
+        <p>Genie finds it, keeps your diet and allergens out of trouble, and orders only after you say yes.</p>
+    </div>
+    <div><input id=em type=email placeholder=Email autocomplete=email><input id=pw type=password
+            placeholder="Password, 8 or more characters">
+        <b>New here? Fill in your food profile</b><input id=ad placeholder="Delivery address"><select id=city>
+            <option>Bengaluru
+            <option>Mumbai
+            <option>Delhi
+            <option>Hyderabad
+            <option>Chennai
+            <option>Pune
+        </select>
+        <select id=diet>
+            <option value=veg>Vegetarian
+            <option value=jain>Jain
+            <option value=eggetarian>Eggetarian
+            <option value=nonveg>Non-vegetarian
+        </select><input id=al placeholder="Allergens, e.g. peanut, dairy"><input id=bud type=number value=500
+            aria-label="Budget in rupees">
+        <button class=go onclick="auth('/signup')">Create account</button><button onclick="auth('/login')">Log
+            in</button><span id=err role=alert></span>
+    </div>
+</section>
+<div id=app hidden>
+    <header><b>Genie</b><button onclick="sessionStorage.clear();location.reload()">Log out</button></header>
+    <main>
+        <div id=log aria-live=polite></div>
+        <div class=chips></div>
+        <form id=f><input id=m placeholder="Something spicy under ₹300" autocomplete=off><button class=go
+                id=send>Send</button></form>
+    </main>
+    <aside>
+        <h2>Your cart</h2>
+        <div id=c></div>
+        <div id=t></div>
+    </aside>
+</div>
+<script>
+    const $ = i => document.getElementById(i), h = (tag, p = {}, ...k) => { let e = Object.assign(document.createElement(tag), p); e.append(...k); return e }, put = e => { $('log').append(e); $('log').scrollTop = 1e9; return e }, say = (x, c = 'bot') => put(h('div', { className: c }, x));
+    let T = sessionStorage.t, busy, timer;
+    const api = async (u, b) => (await fetch(u, { method: b ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + T }, body: b && JSON.stringify(b) })).json();
+    async function auth(u) { let r = await api(u, { email: $('em').value, password: $('pw').value, profile: { address: $('ad').value, city: $('city').value, diet: $('diet').value, budget: +$('bud').value, allergens: $('al').value.split(',').map(x => x.trim()).filter(Boolean) } }); if (r.token) { T = sessionStorage.t = r.token; start() } else $('err').textContent = r.error || 'Check the fields and try again.' }
+    function start() { $('auth').hidden = true; $('app').hidden = false; say('What would you like to eat?'); cart() }
+    for (let x of ['Something spicy under ₹300', 'Biryani in 40 minutes', 'A light lunch', 'Kuch meetha chahiye']) document.querySelector('.chips').append(h('button', { onclick: () => send(x) }, x));
+    async function cart() { let c = await api('/cart'); if (!c.items) return sessionStorage.clear(), location.reload(); $('c').replaceChildren(...c.items.map(i => h('div', { className: 'line' }, h('span', {}, i.quantity + ' × ' + i.name), h('b', {}, '₹' + i.price * i.quantity))), c.items.length ? h('div', {}, h('h2', {}, 'Total ₹' + c.total), 'Arrives in about ' + c.eta_minutes + ' min', c.over_budget ? h('p', {}, 'This is over your budget.') : '') : 'Your cart is empty. Ask Genie for a dish.') }
+    function track(id) {
+        clearInterval(timer); const S = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED'], N = ['Placed', 'Accepted', 'Being cooked', 'On the way', 'Delivered'];
+        const tick = async () => { let o = await api('/cart/order/' + id), n = S.indexOf(o.status); $('t').replaceChildren(h('h2', {}, 'Order ₹' + o.total), o.status == 'CANCELLED' ? 'Cancelled' : h('ol', {}, ...N.map((x, i) => h('li', { className: i <= n ? 'on' : '' }, x)))); if (n == 4 || n < 0) clearInterval(timer) }; tick(); timer = setInterval(tick, 5000)
+    }
+    function show(n, d) {
+        d = d && (d.result || d); if (!d) return;
+        if ((n == 'search_restaurants' || n == 'get_menu') && d.length) put(h('div', { className: 'row' }, ...d.slice(0, 8).map(x => h('div', { className: 'dish ' + x.veg_type }, h('b', {}, x.name), h('small', {}, x.restaurant), h('span', {}, '₹' + x.price + ', ' + x.eta_minutes + ' min'), h('small', {}, 'Rated ' + x.rating + ', spice ' + x.spice_level + ' of 5'), h('button', { onclick: () => send(`Add 1 ${x.name} (dish ${x.id})`) }, 'Add to cart')))));
+        if (n == 'preview_order') put(h('button', { className: 'go', onclick: e => { if (!busy) { e.target.disabled = true; send('yes') } } }, 'Yes, place order for ₹' + d.total));
+        if (d.order_id) track(d.order_id)
+    }
+    async function send(m) {
+        if (busy || !m.trim()) return; busy = $('send').disabled = true; say(m, 'me'); let wait = say('Genie is looking…');
+        try {
+            let r = await fetch('/chat', { method: 'POST', headers: { authorization: 'Bearer ' + T, 'content-type': 'application/json' }, body: JSON.stringify({ message: m }) }); if (!r.ok) throw 0; let rd = r.body.getReader(), dec = new TextDecoder, b = '';
+            for (; ;) { let { value, done } = await rd.read(); if (done) break; b += dec.decode(value, { stream: true }); let p = b.split('\n\n'); b = p.pop(); for (let s of p) { let v = JSON.parse(s.slice(6)); if (v.type == 'tool') put(h('details', {}, h('summary', {}, 'Used ' + v.name), JSON.stringify(v.args))); if (v.type == 'text' || v.type == 'error') say(v.text.replace(/\*\*/g, '')); if (v.type == 'result') { show(v.name, v.data); cart() } } }
+        }
+        catch { say('That didn’t go through. Check the server terminal, then send it again.') } wait.remove(); busy = $('send').disabled = false
+    }
+    $('f').onsubmit = e => { e.preventDefault(); if (!busy) { send($('m').value); $('m').value = '' } }; if (T) start();
+</script>
